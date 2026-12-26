@@ -916,8 +916,21 @@ img { display: block; }
 
 /* ── Responsive ─────────────────────────────────────────── */
 @media (max-width: 960px) {
-  .hero-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .hero-shelf .poster-card:nth-child(n+4) { display: none; }
+  .hero-shelf {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .hero-shelf::-webkit-scrollbar { display: none; }
+  .hero-shelf .poster-card {
+    flex: 0 0 28%;
+    min-width: 148px;
+    scroll-snap-align: start;
+  }
   .span-7, .span-5 { grid-column: span 12; }
   .span-4 { grid-column: span 6; }
   .split-install { grid-template-columns: 1fr; gap: 36px; }
@@ -928,8 +941,10 @@ img { display: block; }
   .nav { display: none; }
   .menu-btn { display: inline-flex; }
   .hero { padding: 52px 0 44px; }
-  .hero-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-shelf .poster-card:nth-child(n+3) { display: none; }
+  .hero-shelf .poster-card {
+    flex: 0 0 44%;
+    min-width: 136px;
+  }
   .span-4 { grid-column: span 12; }
   .hero-ctas .btn { width: 100%; }
   .legal-card { padding: 30px 20px; }
