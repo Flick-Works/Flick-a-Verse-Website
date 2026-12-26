@@ -48,7 +48,49 @@ img { display: block; }
   background: rgba(5, 5, 6, 0.78);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.topbar.scrolled {
+  background: rgba(5, 6, 11, 0.92);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* Mobile-only kinetic scroll choreography */
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+    background-size: cover;
+  }
+  .reveal {
+    transform: translate3d(0, 28px, 0) scale(0.94);
+    transition:
+      opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.58s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .bento-tile.reveal:nth-child(odd) {
+    transform: translate3d(-22px, 18px, 0) scale(0.95);
+  }
+  .bento-tile.reveal:nth-child(even) {
+    transform: translate3d(22px, 18px, 0) scale(0.95);
+  }
+  .bento-tile.reveal.in,
+  .reveal.in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  .steps li.reveal {
+    transform: translate3d(-18px, 12px, 0);
+  }
+  .steps li.reveal.in {
+    transform: translate3d(0, 0, 0);
+  }
+  .faq-item.reveal {
+    transform: translate3d(0, 20px, 0) scale(0.97);
+  }
+  .faq-item.reveal.in {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 .topbar-inner {
@@ -221,7 +263,49 @@ img { display: block; }
   position: relative;
   overflow: hidden;
   padding: 72px 0 64px;
-  border-bottom: 1px solid var(--border);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.topbar.scrolled {
+  background: rgba(5, 6, 11, 0.92);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* Mobile-only kinetic scroll choreography */
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+    background-size: cover;
+  }
+  .reveal {
+    transform: translate3d(0, 28px, 0) scale(0.94);
+    transition:
+      opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.58s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .bento-tile.reveal:nth-child(odd) {
+    transform: translate3d(-22px, 18px, 0) scale(0.95);
+  }
+  .bento-tile.reveal:nth-child(even) {
+    transform: translate3d(22px, 18px, 0) scale(0.95);
+  }
+  .bento-tile.reveal.in,
+  .reveal.in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  .steps li.reveal {
+    transform: translate3d(-18px, 12px, 0);
+  }
+  .steps li.reveal.in {
+    transform: translate3d(0, 0, 0);
+  }
+  .faq-item.reveal {
+    transform: translate3d(0, 20px, 0) scale(0.97);
+  }
+  .faq-item.reveal.in {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 /* Dramatic animated volumetric cinema beams + dot grid */

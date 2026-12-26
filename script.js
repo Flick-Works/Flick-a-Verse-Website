@@ -408,6 +408,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'Intersect
   const heroShelfWrap = document.querySelector('.hero-shelf-wrap');
   const wallSection = document.querySelector('.wall-section');
   const wallTrackEl = document.getElementById('wallTrack');
+  const topbarEl = document.querySelector('.topbar');
 
   let ticking = false;
   function updateScrollAnimations() {
@@ -415,6 +416,10 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'Intersect
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     prog.style.transform = `scaleX(${Math.min(1, y / max)})`;
     document.documentElement.style.setProperty('--scroll-y', `${Math.min(y, 900)}px`);
+
+    if (topbarEl) {
+      topbarEl.classList.toggle('scrolled', y > 24);
+    }
 
     // Hero title glides up and softens as you scroll
     if (heroTitleEl) {
