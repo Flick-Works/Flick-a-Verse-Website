@@ -5,111 +5,171 @@ document.querySelectorAll('.js-apk-link').forEach((el) => {
   el.setAttribute('href', APK_DOWNLOAD_URL);
 });
 
-// 1. Hero Interactive Poster Stage
-const HERO_SHOWS = [
+// Real TVMaze official poster catalog
+const SHOWS = [
   {
-    key: 'bigg-boss',
     title: 'Bigg Boss',
-    initial: 'B',
-    cat: 'Reality',
-    sub: 'S13, S19, S20',
-    meta: 'Reality Show · S13, S19, S20 · 3 of 20 watched',
+    cat: 'reality',
+    badge: 'Reality',
+    meta: '2010 · Colors · 18 seasons · Reality',
+    detailMeta: 'Reality Show · S13, S19, S20 · 3 of 20 watched',
+    rating: '6.8',
     pct: 15,
     status: 'Watching',
-    cls: 'pt-1',
+    poster: 'https://static.tvmaze.com/uploads/images/medium_portrait/528/1320327.jpg',
   },
   {
-    key: 'dark',
     title: 'Dark',
-    initial: 'D',
-    cat: 'Series',
-    sub: 'S3 / 3',
-    meta: 'Sci-Fi · 2017 · 3 of 3 seasons watched',
+    cat: 'series',
+    badge: 'Series',
+    meta: '2017 · Netflix · 3 seasons',
+    detailMeta: 'Sci-Fi · 2017 · 3 of 3 seasons watched',
+    rating: '8.2',
     pct: 100,
     status: 'Completed',
-    cls: 'pt-2',
+    poster: 'https://static.tvmaze.com/uploads/images/medium_portrait/504/1262352.jpg',
   },
   {
-    key: 'lock-upp',
-    title: 'Lock Upp',
-    initial: 'L',
-    cat: 'Reality',
-    sub: 'S1, S2',
-    meta: 'Reality Show · S1, S2 · 2 of 2 watched',
+    title: 'The Mentalist',
+    cat: 'series',
+    badge: 'Series',
+    meta: '2008 · CBS · 7 seasons',
+    detailMeta: 'Mystery · 2008 · 7 of 7 seasons watched',
+    rating: '8.2',
     pct: 100,
     status: 'Completed',
-    cls: 'pt-3',
+    poster: 'https://static.tvmaze.com/uploads/images/medium_portrait/0/1239.jpg',
   },
   {
-    key: 'prison-break',
     title: 'Prison Break',
-    initial: 'P',
-    cat: 'Series',
-    sub: 'S3 / 5',
-    meta: 'Crime · 2005 · 3 of 5 seasons watched',
+    cat: 'series',
+    badge: 'Series',
+    meta: '2005 · FOX · 5 seasons',
+    detailMeta: 'Thriller · 2005 · 3 of 5 seasons watched',
+    rating: '8.2',
     pct: 60,
     status: 'Watching',
-    cls: 'pt-4',
+    poster: 'https://static.tvmaze.com/uploads/images/medium_portrait/104/261034.jpg',
   },
   {
-    key: 'mentalist',
-    title: 'The Mentalist',
-    initial: 'M',
-    cat: 'Series',
-    sub: 'S7 / 7',
-    meta: 'Mystery · 2008 · 7 of 7 seasons watched',
+    title: 'Severance',
+    cat: 'series',
+    badge: 'Series',
+    meta: '2022 · Apple TV+ · 2 seasons',
+    detailMeta: 'Sci-Fi · 2022 · 1 of 2 seasons watched',
+    rating: '7.7',
+    pct: 50,
+    status: 'Watching',
+    poster: 'https://static.tvmaze.com/uploads/images/medium_portrait/548/1371406.jpg',
+  },
+  {
+    title: 'Lock Upp',
+    cat: 'reality',
+    badge: 'Reality',
+    meta: '2022 · ALTBalaji · 2 seasons · Reality',
+    detailMeta: 'Reality Show · S1, S2 · 2 of 2 watched',
+    rating: '7.1',
     pct: 100,
     status: 'Completed',
-    cls: 'pt-5',
+    poster: 'https://static.tvmaze.com/uploads/images/medium_portrait/630/1576331.jpg',
+  },
+  {
+    title: 'Roadies',
+    cat: 'reality',
+    badge: 'Reality',
+    meta: '2016 · MTV · 20 seasons · Reality',
+    detailMeta: 'Reality Show · S19 · 1 of 20 watched',
+    rating: '7.3',
+    pct: 5,
+    status: 'Watching',
+    poster: 'https://static.tvmaze.com/uploads/images/medium_portrait/206/516515.jpg',
+  },
+  {
+    title: 'Breaking Bad',
+    cat: 'series',
+    badge: 'Series',
+    meta: '2008 · AMC · 5 seasons',
+    detailMeta: 'Crime · 2008 · 5 of 5 seasons watched',
+    rating: '9.2',
+    pct: 100,
+    status: 'Completed',
+    poster: 'https://static.tvmaze.com/uploads/images/medium_portrait/501/1253519.jpg',
+  },
+  {
+    title: 'The Family Man',
+    cat: 'series',
+    badge: 'Series',
+    meta: '2019 · Prime Video · 3 seasons',
+    detailMeta: 'Action · 2019 · 2 of 3 seasons watched',
+    rating: '6.9',
+    pct: 67,
+    status: 'Watching',
+    poster: 'https://static.tvmaze.com/uploads/images/medium_portrait/599/1498893.jpg',
   },
 ];
 
+// 1. Hero Real Poster Shelf + Ambient Backdrop Switcher
+const HERO_PICKS = SHOWS.slice(0, 5);
 let activeHero = 0;
-const heroRow = document.getElementById('heroPosterRow');
-const sdTitle = document.getElementById('sdTitle');
-const sdMeta = document.getElementById('sdMeta');
-const sdBar = document.getElementById('sdBar');
-const sdStatus = document.getElementById('sdStatus');
+const heroShelf = document.getElementById('heroShelf');
+const heroAmbient = document.getElementById('heroAmbient');
+const hsbThumb = document.getElementById('hsbThumb');
+const hsbTitle = document.getElementById('hsbTitle');
+const hsbMeta = document.getElementById('hsbMeta');
+const hsbFill = document.getElementById('hsbFill');
+const hsbStatus = document.getElementById('hsbStatus');
 
-function renderHeroStage() {
-  if (!heroRow) return;
-  heroRow.innerHTML = '';
-  HERO_SHOWS.forEach((s, idx) => {
+function renderHeroShelf() {
+  if (!heroShelf) return;
+  heroShelf.innerHTML = '';
+  HERO_PICKS.forEach((s, idx) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     const isDone = s.status === 'Completed';
-    btn.className = `p-tile ${s.cls}${idx === activeHero ? ' active' : ''}`;
+    btn.className = `poster-card${idx === activeHero ? ' active' : ''}`;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', String(idx === activeHero));
     btn.innerHTML = `
-      <span class="p-tile-cat">${s.cat}</span>
-      <span class="p-tile-initial" aria-hidden="true">${s.initial}</span>
-      <div class="p-tile-bottom">
-        <span class="p-tile-name">${s.title}</span>
-        <span class="p-tile-sub">${s.sub} · ${s.status}</span>
-        <div class="p-tile-bar${isDone ? ' done' : ''}"><i style="width:${s.pct}%"></i></div>
-      </div>
+      <img src="${s.poster}" alt="${s.title}" referrerpolicy="no-referrer" />
+      <span class="pc-tag${s.cat === 'reality' ? ' reality' : ''}">${s.badge}</span>
+      <div class="pc-prog${isDone ? ' done' : ''}"><i style="width:${s.pct}%"></i></div>
     `;
     btn.addEventListener('click', () => {
       activeHero = idx;
-      renderHeroStage();
+      renderHeroShelf();
     });
-    heroRow.appendChild(btn);
+    heroShelf.appendChild(btn);
   });
 
-  const cur = HERO_SHOWS[activeHero];
-  if (sdTitle) sdTitle.textContent = cur.title;
-  if (sdMeta) sdMeta.textContent = cur.meta;
-  if (sdBar) {
-    sdBar.style.width = `${cur.pct}%`;
-    sdBar.parentElement.classList.toggle('done', cur.status === 'Completed');
+  const cur = HERO_PICKS[activeHero];
+  if (heroAmbient) heroAmbient.style.backgroundImage = `url('${cur.poster}')`;
+  if (hsbThumb) {
+    hsbThumb.src = cur.poster;
+    hsbThumb.alt = cur.title;
   }
-  if (sdStatus) {
-    sdStatus.textContent = cur.status;
-    sdStatus.classList.toggle('done', cur.status === 'Completed');
+  if (hsbTitle) hsbTitle.textContent = cur.title;
+  if (hsbMeta) hsbMeta.textContent = cur.detailMeta;
+  if (hsbFill) {
+    hsbFill.style.width = `${cur.pct}%`;
+    hsbFill.parentElement.classList.toggle('done', cur.status === 'Completed');
+  }
+  if (hsbStatus) {
+    hsbStatus.textContent = cur.status;
+    hsbStatus.classList.toggle('done', cur.status === 'Completed');
   }
 }
-renderHeroStage();
+renderHeroShelf();
 
-// 2. Interactive Bigg Boss Non-Sequential Season Picker
+// 2. Bento Cursor-Tracking Spotlight Border Effect (21st.dev Dot inspired)
+document.querySelectorAll('.bento-tile').forEach((tile) => {
+  tile.addEventListener('mousemove', (e) => {
+    const rect = tile.getBoundingClientRect();
+    tile.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    tile.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  });
+});
+
+// 3. Interactive Bigg Boss Non-Sequential Season Picker
 const TOTAL = 20;
 const watched = new Set([13, 19, 20]);
 const bbGrid = document.getElementById('bbGrid');
@@ -146,50 +206,88 @@ function renderBiggBoss() {
 }
 renderBiggBoss();
 
-// 3. Interactive TVMaze Lookup Demo
-const SHOWS = [
-  { title: 'Bigg Boss', meta: '2010 · Colors · 18 seasons · Reality', rating: '6.8' },
-  { title: 'Prison Break', meta: '2005 · FOX · 5 seasons', rating: '8.4' },
-  { title: 'Dark', meta: '2017 · Netflix · 3 seasons', rating: '8.7' },
-  { title: 'The Mentalist', meta: '2008 · CBS · 7 seasons', rating: '8.2' },
-  { title: 'Severance', meta: '2022 · Apple TV+ · 2 seasons', rating: '8.7' },
-  { title: 'Roadies', meta: '2003 · MTV · 20 seasons · Reality', rating: '6.5' },
-  { title: 'Lock Upp', meta: '2022 · ALTBalaji · 2 seasons · Reality', rating: '7.1' },
-];
-const lookupInput = document.getElementById('lookupInput');
-const lookupList = document.getElementById('lookupList');
+// 4. Interactive TVMaze Search inside Bento (live API with instant fallback)
+const tvInput = document.getElementById('tvmazeInput');
+const tvResults = document.getElementById('tvmazeResults');
+let searchTimer = null;
 
-function renderLookup(q) {
-  if (!lookupList) return;
-  const query = (q || '').trim().toLowerCase();
-  const matches = query
-    ? SHOWS.filter((s) => s.title.toLowerCase().includes(query) || s.meta.toLowerCase().includes(query))
-    : SHOWS.slice(0, 4);
-
-  if (matches.length === 0) {
-    lookupList.innerHTML = `<div class="lk-row"><small>No matching shows for "${query}"</small></div>`;
+function renderSearchRows(list) {
+  if (!tvResults) return;
+  if (!list.length) {
+    tvResults.innerHTML = `<div class="sr-row"><div class="sr-info"><small>No matching shows found.</small></div></div>`;
     return;
   }
-  lookupList.innerHTML = matches
+  tvResults.innerHTML = list
     .slice(0, 4)
     .map(
       (s) => `
-      <div class="lk-row">
-        <div>
+      <div class="sr-row">
+        <img src="${s.poster}" alt="${s.title}" referrerpolicy="no-referrer" />
+        <div class="sr-info">
           <strong>${s.title}</strong>
           <small>${s.meta}</small>
         </div>
-        <span class="lk-rate">★ ${s.rating}</span>
+        ${s.rating ? `<span class="sr-rate">★ ${s.rating}</span>` : ''}
       </div>`
     )
     .join('');
 }
-renderLookup('');
-if (lookupInput) {
-  lookupInput.addEventListener('input', () => renderLookup(lookupInput.value));
+
+renderSearchRows(SHOWS.slice(0, 4));
+
+if (tvInput) {
+  tvInput.addEventListener('input', () => {
+    const q = tvInput.value.trim();
+    if (!q) {
+      renderSearchRows(SHOWS.slice(0, 4));
+      return;
+    }
+    const localMatches = SHOWS.filter(
+      (s) => s.title.toLowerCase().includes(q.toLowerCase()) || s.meta.toLowerCase().includes(q.toLowerCase())
+    );
+    renderSearchRows(localMatches);
+
+    if (searchTimer) window.clearTimeout(searchTimer);
+    if (q.length >= 2) {
+      searchTimer = window.setTimeout(async () => {
+        try {
+          const res = await fetch(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(q)}`);
+          if (!res.ok) return;
+          const data = await res.json();
+          const live = data
+            .slice(0, 4)
+            .map((r) => r.show)
+            .filter((sh) => sh && sh.image && sh.image.medium)
+            .map((sh) => ({
+              title: sh.name,
+              meta: [sh.premiered ? sh.premiered.slice(0, 4) : '', sh.network?.name || sh.webChannel?.name || 'TV Series'].filter(Boolean).join(' · '),
+              rating: sh.rating?.average ?? '',
+              poster: String(sh.image.medium).replace(/^http:/, 'https:'),
+            }));
+          if (live.length > 0 && tvInput.value.trim() === q) renderSearchRows(live);
+        } catch {
+          // keep local results on network error
+        }
+      }, 280);
+    }
+  });
 }
 
-// 4. Copy Friend ID
+// 5. Real Poster Wall Strip (duplicated for seamless loop)
+const wallTrack = document.getElementById('wallTrack');
+if (wallTrack) {
+  const items = [...SHOWS, ...SHOWS];
+  wallTrack.innerHTML = items
+    .map(
+      (s) => `
+      <div class="wall-poster" title="${s.title}">
+        <img src="${s.poster}" alt="${s.title}" loading="lazy" referrerpolicy="no-referrer" />
+      </div>`
+    )
+    .join('');
+}
+
+// 6. Copy Friend ID
 const copyIdBtn = document.getElementById('copyIdBtn');
 if (copyIdBtn) {
   copyIdBtn.addEventListener('click', () => {

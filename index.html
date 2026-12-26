@@ -3,254 +3,321 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flick-A-Verse — Every Season, Tracked Your Way</title>
-  <meta name="description" content="A clean, ad-free Android app for tracking TV series and non-sequential reality shows like Bigg Boss, Roadies, and Lock Upp. Powered by TVMaze and Firebase." />
-  <meta name="theme-color" content="#000000" />
+  <title>Flick-A-Verse — Track Every Series &amp; Reality Show</title>
+  <meta name="description" content="A fast, ad-free Android TV & Reality Show tracker with real TVMaze posters, non-sequential season picking, offline cache, and 6-digit Friend IDs." />
+  <meta name="theme-color" content="#050506" />
   <link rel="icon" type="image/jpeg" href="assets/flick_logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Minimal Header -->
-  <header class="page-container nav-bar" id="top">
-    <a class="brand" href="#top" aria-label="Flick-A-Verse home">
-      <img src="assets/flick_logo.jpg" alt="Flick-A-Verse" class="brand-logo" />
-      <span>Flick-A-Verse</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#features">Features</a>
-      <a href="#install">Install</a>
-      <a href="https://github.com/Flick-Works/Flick-A-Verse-Mobile" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </nav>
+  <!-- Sticky Glass Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="Flick-A-Verse home">
+        <img src="assets/flick_logo.jpg" alt="Flick-A-Verse" class="brand-logo" />
+        <span>Flick-A-Verse</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#showcase">Showcase</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <a
+        class="btn btn-white btn-sm js-apk-link"
+        href="https://github.com/Flick-Works/Flick-A-Verse-Mobile/releases/latest"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Download APK
+      </a>
+    </div>
   </header>
 
-  <main>
-    <!-- 1. Hero Showcase Card (100% Series Tracker Visual) -->
-    <section class="page-container hero-section">
-      <div class="card hero-card">
-        <div class="hero-ambient" aria-hidden="true">
-          <div class="glow glow-1"></div>
-          <div class="glow glow-2"></div>
-          <div class="vignette"></div>
+  <main id="top">
+    <!-- 1. Hero Section Dark (21st.dev Farm UI inspired + real TVMaze poster stage) -->
+    <section class="hero" id="showcase">
+      <div class="perspective-grid" aria-hidden="true"></div>
+      <div class="hero-ambient-poster" id="heroAmbient" aria-hidden="true"></div>
+      <div class="hero-fade" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="ver-badge">
+          <span class="ver-dot" aria-hidden="true"></span>
+          <span>Flick-A-Verse v3.5</span>
+          <span class="ver-sep">/</span>
+          <span class="ver-sub">Reality Shows Mode</span>
         </div>
 
-        <div class="hero-copy">
-          <h1>
-            <span class="t-white">Every Season.</span>
-            <span class="t-dim">Tracked Your Way.</span>
-          </h1>
-          <p class="hero-sub">
-            A calm, fast Android watchlist for scripted series and reality shows where you skip seasons.
-          </p>
+        <h1 class="hero-title">
+          Every Show. Every Season.<br />
+          <span>Zero Clutter.</span>
+        </h1>
 
-          <div class="cta-row">
-            <a
-              class="pill-btn pill-white js-apk-link"
-              href="https://github.com/Flick-Works/Flick-A-Verse-Mobile/releases/latest"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              Download APK v3.5
-            </a>
-            <a
-              class="pill-btn pill-outline star-btn"
-              href="https://github.com/Flick-Works/Flick-A-Verse-Mobile"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg class="star-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-              </svg>
-              View on GitHub
-            </a>
-          </div>
+        <p class="hero-lead">
+          A fast, ad-free Android tracker built for real watchlists. Track scripted shows normally, tick exact Reality Show seasons like <strong>Bigg Boss S13, S19 &amp; S20</strong>, and share your library via a 6-digit Friend ID.
+        </p>
 
-          <p class="hero-meta">
-            <span>Free &amp; ad-free</span> &middot; <span>Offline cache</span> &middot; <span>Firebase sync</span> &middot; <span>Android 8.0+</span>
-          </p>
+        <div class="hero-ctas">
+          <a
+            class="btn btn-white btn-lg js-apk-link"
+            href="https://github.com/Flick-Works/Flick-A-Verse-Mobile/releases/latest"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download APK (v3.5)
+          </a>
+          <a
+            class="btn btn-outline btn-lg"
+            href="https://github.com/Flick-Works/Flick-A-Verse-Mobile"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Star on GitHub
+          </a>
         </div>
 
-        <!-- Original Interactive Series Poster Stage -->
-        <div class="poster-stage" aria-label="Interactive series library preview">
-          <div class="poster-row" id="heroPosterRow"></div>
-          <div class="stage-detail" id="stageDetail">
-            <div class="sd-left">
-              <strong id="sdTitle">Bigg Boss</strong>
-              <span id="sdMeta">Reality Show &middot; S13, S19, S20 &middot; 3 of 20 watched</span>
-            </div>
-            <div class="sd-right">
-              <div class="sd-bar"><i id="sdBar" style="width:15%"></i></div>
-              <span class="sd-status" id="sdStatus">Watching</span>
-            </div>
-          </div>
+        <div class="hero-meta mono">
+          <span>ANDROID 8.0+</span>
+          <i>&bull;</i>
+          <span>~30 MB</span>
+          <i>&bull;</i>
+          <span>FREE &amp; OPEN SOURCE</span>
+          <i>&bull;</i>
+          <span>NO ADS</span>
         </div>
-      </div>
-    </section>
 
-    <!-- 2. Two-Column Interactive Feature Showcase -->
-    <section class="page-container section-gap" id="features">
-      <div class="split-cards">
-        <!-- Reality Shows Card -->
-        <article class="card feature-card">
-          <div class="fc-head">
-            <span class="fc-tag green">Reality Shows</span>
-            <h2>Skip seasons without breaking progress.</h2>
-            <p>Watched Bigg Boss 13, 19, and 20 out of 20? Toggle the exact seasons you actually saw &mdash; counts and status stay accurate automatically.</p>
-          </div>
-
-          <div class="picker-demo">
-            <div class="pd-top">
+        <!-- Real Poster Showcase Shelf -->
+        <div class="hero-shelf-wrap">
+          <div class="hero-shelf" id="heroShelf" role="tablist" aria-label="Featured shows"></div>
+          <div class="hero-shelf-bar">
+            <div class="hsb-left">
+              <img id="hsbThumb" src="" alt="" />
               <div>
-                <strong>Bigg Boss</strong>
-                <span id="bbText">3 of 20 watched &middot; 15%</span>
+                <strong id="hsbTitle">Bigg Boss</strong>
+                <span id="hsbMeta">Reality Show &middot; S13, S19, S20 &middot; 3 of 20 watched</span>
               </div>
-              <span class="pd-badge" id="bbBadge">Watching</span>
             </div>
-            <div class="pd-bar"><i id="bbBar" style="width:15%"></i></div>
-            <div class="pd-grid" id="bbGrid" role="group" aria-label="Toggle Bigg Boss seasons"></div>
+            <div class="hsb-right">
+              <div class="hsb-prog"><i id="hsbFill" style="width:15%"></i></div>
+              <span class="hsb-pill" id="hsbStatus">Watching</span>
+            </div>
           </div>
-        </article>
-
-        <!-- TVMaze Auto-Fill Card -->
-        <article class="card feature-card">
-          <div class="fc-head">
-            <span class="fc-tag">TVMaze Lookup</span>
-            <h2>Add any show in two seconds.</h2>
-            <p>Start typing a name and pick from live suggestions to fill release year, total seasons, rating, poster artwork, and overview automatically.</p>
-          </div>
-
-          <div class="lookup-demo">
-            <input
-              type="text"
-              id="lookupInput"
-              class="lookup-input"
-              placeholder="Search shows (e.g. Dark, Prison Break, Roadies)..."
-              autocomplete="off"
-            />
-            <div class="lookup-list" id="lookupList"></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 3. Quiet 3-Column Capability Row -->
-    <section class="page-container section-gap">
-      <div class="cap-grid">
-        <div class="cap-item">
-          <span class="cap-num">01</span>
-          <h3>6-Digit Friend ID</h3>
-          <p>Share one simple ID so friends can browse your completed series and reality shows in read-only mode &mdash; no public feeds or clutter.</p>
-          <div class="cap-inline-action">
-            <span class="id-mono">#518673</span>
-            <button type="button" class="mini-copy-btn" id="copyIdBtn">Copy ID</button>
-          </div>
-        </div>
-
-        <div class="cap-item">
-          <span class="cap-num">02</span>
-          <h3>Instant Offline Cache</h3>
-          <p>Your watchlist opens right away from local storage with zero loading spinners, then refreshes silently from Cloud Firestore in the background.</p>
-          <div class="cap-inline-meta">Local cache &middot; Auto sync</div>
-        </div>
-
-        <div class="cap-item">
-          <span class="cap-num">03</span>
-          <h3>Custom Poster Uploads</h3>
-          <p>Prefer a specific season poster? Upload directly from your phone or paste an HTTPS link. Images auto-compress so your library stays fast.</p>
-          <div class="cap-inline-meta">Upload &middot; Paste &middot; TVMaze</div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Install & FAQ Card -->
-    <section class="page-container section-gap" id="install">
-      <div class="card info-card">
-        <div class="info-col">
-          <span class="fc-tag">Install Guide</span>
-          <h2>Up and running in 30 seconds.</h2>
-          <p class="info-sub">Direct Android APK via GitHub Releases. No Play Store ads, full source open to verify.</p>
+    <!-- 2. Feature Bento Grid (21st.dev Dot inspired with live mouse spotlight borders) -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-eyebrow mono">FEATURES</span>
+          <h2>Designed around how you actually watch TV.</h2>
+          <p>Every feature solves a real annoyance — no bloated social feeds, no paywalls.</p>
+        </div>
 
-          <ol class="step-list">
-            <li><span>1</span><div><strong>Download the APK</strong><p>Grab the latest v3.5 build (~30 MB) from GitHub Releases.</p></div></li>
-            <li><span>2</span><div><strong>Allow &amp; install</strong><p>If Play Protect shows an unrecognized developer prompt, tap <em>More details &rarr; Install anyway</em>.</p></div></li>
-            <li><span>3</span><div><strong>Sign in &amp; sync</strong><p>Use Google Sign-In or Email/Password. Your library, Friend ID, and Reality Shows sync instantly.</p></div></li>
+        <div class="bento-grid" id="bentoGrid">
+          <!-- Large Tile: Non-Sequential Reality Shows -->
+          <article class="bento-tile span-7">
+            <div class="bt-glow" aria-hidden="true"></div>
+            <div class="bt-content">
+              <div class="bt-head">
+                <span class="bt-tag green mono">NON-SEQUENTIAL</span>
+                <h3>Reality Shows Mode</h3>
+                <p>Skip seasons freely. Tap the exact seasons you actually watched — progress counts and completion status stay accurate automatically.</p>
+              </div>
+
+              <div class="picker-card">
+                <div class="pc-top">
+                  <div class="pc-show">
+                    <img src="https://static.tvmaze.com/uploads/images/medium_portrait/528/1320327.jpg" alt="Bigg Boss" referrerpolicy="no-referrer" />
+                    <div>
+                      <strong>Bigg Boss</strong>
+                      <span id="bbText">3 of 20 watched &middot; 15%</span>
+                    </div>
+                  </div>
+                  <span class="pc-badge" id="bbBadge">Watching</span>
+                </div>
+                <div class="pc-track"><i id="bbBar" style="width:15%"></i></div>
+                <div class="pc-grid" id="bbGrid" role="group" aria-label="Toggle Bigg Boss seasons"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tall Tile: Live TVMaze Auto-Fill -->
+          <article class="bento-tile span-5">
+            <div class="bt-glow" aria-hidden="true"></div>
+            <div class="bt-content">
+              <div class="bt-head">
+                <span class="bt-tag mono">LIVE API</span>
+                <h3>TVMaze Auto-Fill</h3>
+                <p>Type any show name to pull posters, ratings, season totals, and synopses straight from TVMaze.</p>
+              </div>
+
+              <div class="search-card">
+                <input
+                  id="tvmazeInput"
+                  type="text"
+                  class="search-input"
+                  placeholder="Try Dark, Breaking Bad, Roadies..."
+                  autocomplete="off"
+                />
+                <div class="search-results" id="tvmazeResults"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tile 3: 6-Digit Friend ID -->
+          <article class="bento-tile span-4">
+            <div class="bt-glow" aria-hidden="true"></div>
+            <div class="bt-content">
+              <div class="bt-head">
+                <span class="bt-tag mono">SHARING</span>
+                <h3>6-Digit Friend ID</h3>
+                <p>Share one clean ID so friends can browse your completed list in read-only mode.</p>
+              </div>
+              <div class="fid-widget">
+                <div class="fid-num mono">#518673</div>
+                <button type="button" class="btn btn-outline btn-sm" id="copyIdBtn">Copy ID</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tile 4: Offline-First Cache -->
+          <article class="bento-tile span-4">
+            <div class="bt-glow" aria-hidden="true"></div>
+            <div class="bt-content">
+              <div class="bt-head">
+                <span class="bt-tag mono">SPEED</span>
+                <h3>Offline-First Cache</h3>
+                <p>Opens immediately from local storage with zero loading spinners, then syncs silently in the background.</p>
+              </div>
+              <div class="sync-widget mono">
+                <div class="sync-pill"><span class="sync-dot"></span> Local cache ready</div>
+                <div class="sync-pill dim">&harr; Cloud Firestore</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tile 5: Custom Posters -->
+          <article class="bento-tile span-4">
+            <div class="bt-glow" aria-hidden="true"></div>
+            <div class="bt-content">
+              <div class="bt-head">
+                <span class="bt-tag mono">ARTWORK</span>
+                <h3>Custom Posters</h3>
+                <p>Upload from gallery or paste an HTTPS URL. Auto-compressed on device so your library stays fast.</p>
+              </div>
+              <div class="mini-stack" aria-hidden="true">
+                <img src="https://static.tvmaze.com/uploads/images/medium_portrait/504/1262352.jpg" alt="" referrerpolicy="no-referrer" />
+                <img src="https://static.tvmaze.com/uploads/images/medium_portrait/501/1253519.jpg" alt="" referrerpolicy="no-referrer" />
+                <img src="https://static.tvmaze.com/uploads/images/medium_portrait/548/1371406.jpg" alt="" referrerpolicy="no-referrer" />
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Real Poster Wall Strip -->
+    <section class="wall-section" aria-label="Show artwork showcase">
+      <div class="wall-fade-left" aria-hidden="true"></div>
+      <div class="wall-fade-right" aria-hidden="true"></div>
+      <div class="wall-track" id="wallTrack"></div>
+    </section>
+
+    <!-- 4. Install & FAQ -->
+    <section class="section" id="install">
+      <div class="container split-install">
+        <div class="install-left">
+          <span class="sec-eyebrow mono">SETUP</span>
+          <h2>Install in 30 seconds.</h2>
+          <p>Free direct APK via GitHub Releases. No Play Store ads, open source to verify anytime.</p>
+
+          <ol class="steps">
+            <li><span class="mono">01</span><div><strong>Download the APK</strong><p>Grab v3.5 (~30 MB) from GitHub Releases.</p></div></li>
+            <li><span class="mono">02</span><div><strong>Allow &amp; install</strong><p>If Play Protect prompts for an unrecognized developer, choose <em>More details &rarr; Install anyway</em>.</p></div></li>
+            <li><span class="mono">03</span><div><strong>Sign in &amp; sync</strong><p>Continue with Google or Email/Password. Everything syncs across devices immediately.</p></div></li>
           </ol>
         </div>
 
-        <div class="info-col faq-col">
+        <div class="faq-list">
           <details class="faq-item" open>
             <summary>Is Flick-A-Verse completely free?</summary>
-            <p>Yes. Zero subscriptions, zero ads, and zero paywalled features.</p>
+            <p>Yes. Zero subscriptions, zero banner ads, and zero paywalled features.</p>
           </details>
           <details class="faq-item">
             <summary>Is my watchlist data private?</summary>
-            <p>Your shows live in Cloud Firestore behind Firebase Auth and security rules. Other users can only view your list read-only if they know your 6-digit Friend ID.</p>
+            <p>Your shows live in Cloud Firestore behind Firebase Auth and owner-scoped security rules. Other users can only view your list read-only if they know your 6-digit Friend ID.</p>
           </details>
           <details class="faq-item">
-            <summary>How do I track Lock Upp or Roadies?</summary>
-            <p>Set Show Type to <em>Reality Show</em> in Studio, enter total seasons, and tap the exact seasons you watched &mdash; or hit Select All for short runs.</p>
+            <summary>How do I track Reality Shows out of order?</summary>
+            <p>Switch Show Type to <em>Reality Show</em> in Studio, enter total seasons, and tap any specific seasons you watched — or hit Select All for short runs like Lock Upp.</p>
           </details>
           <details class="faq-item">
             <summary>Will my shows stay safe if I change phones?</summary>
-            <p>Yes. Sign back in with the same Google or email account on any Android device and your entire library returns right away.</p>
+            <p>Yes. Sign back in with the same Google or email account on any Android device and your entire library returns instantly.</p>
           </details>
         </div>
       </div>
     </section>
 
     <!-- 5. Closing CTA Card -->
-    <section class="page-container section-gap">
-      <div class="card closing-card">
-        <h2>
-          <span class="t-white">Built for binge watchers.</span>
-          <span class="t-dim">Free forever on Android.</span>
-        </h2>
-        <div class="cta-row">
-          <a
-            class="pill-btn pill-white js-apk-link"
-            href="https://github.com/Flick-Works/Flick-A-Verse-Mobile/releases/latest"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Download APK v3.5
-          </a>
-          <a
-            class="pill-btn pill-outline star-btn"
-            href="https://github.com/Flick-Works/Flick-A-Verse-Mobile"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg class="star-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-            </svg>
-            Star on GitHub
-          </a>
+    <section class="section closing-section">
+      <div class="container">
+        <div class="closing-card bento-tile">
+          <div class="bt-glow" aria-hidden="true"></div>
+          <div class="closing-inner">
+            <h2>Ready to clean up your watchlist?</h2>
+            <p>Download Flick-A-Verse v3.5 for Android. Free forever, ad-free, and open source.</p>
+            <div class="hero-ctas">
+              <a
+                class="btn btn-white btn-lg js-apk-link"
+                href="https://github.com/Flick-Works/Flick-A-Verse-Mobile/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Download APK (v3.5)
+              </a>
+              <a
+                class="btn btn-outline btn-lg"
+                href="https://github.com/Flick-Works/Flick-A-Verse-Mobile"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View Source
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="page-container footer">
-    <div class="footer-left">
-      <img src="assets/flick_logo.jpg" alt="" class="brand-logo sm" />
-      <span>Flick-A-Verse</span>
-      <span class="footer-sep">&middot;</span>
-      <span class="footer-muted">Made by Flick &middot; Metadata via TVMaze</span>
-    </div>
-    <div class="footer-links">
-      <a class="js-apk-link" href="https://github.com/Flick-Works/Flick-A-Verse-Mobile/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms</a>
-      <a href="https://github.com/Flick-Works/Flick-A-Verse-Mobile" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://instagram.com/Vansh._.patel31" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a href="https://x.com/FlickForReal69" target="_blank" rel="noopener noreferrer">X</a>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img src="assets/flick_logo.jpg" alt="" class="brand-logo sm" />
+        <span>Flick-A-Verse</span>
+        <span class="sep">&middot;</span>
+        <span class="muted">Made by Flick &middot; Posters via TVMaze</span>
+      </div>
+      <div class="footer-links">
+        <a class="js-apk-link" href="https://github.com/Flick-Works/Flick-A-Verse-Mobile/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/Flick-Works/Flick-A-Verse-Mobile" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://instagram.com/Vansh._.patel31" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://x.com/FlickForReal69" target="_blank" rel="noopener noreferrer">X</a>
+      </div>
     </div>
   </footer>
 
