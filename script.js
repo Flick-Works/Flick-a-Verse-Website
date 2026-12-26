@@ -374,3 +374,30 @@ if (copyIdBtn) {
     }, 1500);
   });
 }
+
+// 7. Smooth Scroll-Reveal Animations across all sections
+const revealTargets = document.querySelectorAll(
+  '.hero-inner > *, .sec-head, .bento-tile, .wall-section, .install-left, .steps li, .faq-item, .closing-card, .footer-inner'
+);
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  revealTargets.forEach((el, idx) => {
+    el.classList.add('reveal');
+    if (el.closest('.hero-inner')) {
+      el.style.setProperty('--delay', `${Math.min(idx * 65, 340)}ms`);
+    } else if (el.classList.contains('bento-tile') || el.matches('.steps li') || el.classList.contains('faq-item')) {
+      el.style.setProperty('--delay', `${(idx % 4) * 70}ms`);
+    }
+  });
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+  );
+  revealTargets.forEach((el) => io.observe(el));
+}

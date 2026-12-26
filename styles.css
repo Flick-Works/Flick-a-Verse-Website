@@ -1,12 +1,12 @@
 :root {
-  --bg: #08090d;
-  --surface: #11131a;
-  --surface-2: #191c26;
+  --bg: #06070c;
+  --surface: #0f121a;
+  --surface-2: #171b26;
   --border: rgba(255, 255, 255, 0.1);
   --border-strong: rgba(255, 255, 255, 0.2);
-  --text: #f5f5f8;
-  --text-2: #a5a8b8;
-  --text-3: #6e7282;
+  --text: #f5f6fa;
+  --text-2: #a8adbf;
+  --text-3: #6e7488;
   --accent: #e50914;
   --green: #34c759;
   --font: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -21,9 +21,11 @@ body {
   margin: 0;
   font-family: var(--font);
   background:
-    radial-gradient(ellipse 80% 50% at 15% 42%, rgba(229, 9, 20, 0.09), transparent 65%),
-    radial-gradient(ellipse 70% 45% at 88% 72%, rgba(59, 130, 246, 0.08), transparent 60%),
+    radial-gradient(ellipse 75% 48% at 18% 12%, rgba(229, 9, 20, 0.14), transparent 62%),
+    radial-gradient(ellipse 68% 45% at 86% 18%, rgba(56, 189, 248, 0.12), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 50% 62%, rgba(99, 102, 241, 0.1), transparent 65%),
     var(--bg);
+  background-attachment: fixed;
   color: var(--text);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -224,31 +226,38 @@ img { display: block; }
   border-bottom: 1px solid var(--border);
 }
 
-/* Subtle cinema dot texture + visible glowing poster backdrop */
+/* Subtle animated cinema dot-grid + dual-tone aurora lighting */
 .perspective-grid {
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(circle at 20% 25%, rgba(229, 9, 20, 0.28), transparent 45%),
-    radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.22), transparent 45%),
-    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 30px 30px;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.65) 60%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.65) 60%, transparent 100%);
+    radial-gradient(circle at 18% 22%, rgba(229, 9, 20, 0.22), transparent 46%),
+    radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.18), transparent 44%),
+    radial-gradient(circle at 52% 68%, rgba(99, 102, 241, 0.15), transparent 52%),
+    radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.65) 62%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.65) 62%, transparent 100%);
+  animation: auroraDrift 16s ease-in-out infinite alternate;
   pointer-events: none;
   z-index: 1;
 }
 
-/* Clearly visible real show artwork backdrop that crossfades when switching shows! */
+@keyframes auroraDrift {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.06) translate3d(0, -14px, 0); }
+}
+
+/* Balanced ambient show artwork backdrop */
 .hero-ambient-poster {
   position: absolute;
-  inset: -24px;
+  inset: -28px;
   background-size: cover;
   background-position: center 22%;
-  filter: blur(18px) brightness(0.72) saturate(1.32);
-  transform: scale(1.06);
-  opacity: 0.56;
-  transition: background-image 0.55s ease, opacity 0.45s ease;
+  filter: blur(26px) brightness(0.45) saturate(1.18);
+  transform: scale(1.08);
+  opacity: 0.42;
+  transition: background-image 0.65s ease, opacity 0.45s ease;
   pointer-events: none;
   z-index: 0;
 }
@@ -257,10 +266,27 @@ img { display: block; }
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(8, 9, 13, 0.42) 0%, rgba(8, 9, 13, 0.34) 40%, rgba(8, 9, 13, 0.92) 92%, var(--bg) 100%),
-    radial-gradient(ellipse 68% 58% at 50% 34%, rgba(8, 9, 13, 0.38) 0%, rgba(8, 9, 13, 0.72) 100%);
+    linear-gradient(180deg, rgba(6, 7, 12, 0.46) 0%, rgba(6, 7, 12, 0.38) 42%, rgba(6, 7, 12, 0.94) 94%, var(--bg) 100%),
+    radial-gradient(ellipse 68% 58% at 50% 34%, rgba(6, 7, 12, 0.25) 0%, rgba(6, 7, 12, 0.72) 100%);
   pointer-events: none;
   z-index: 1;
+}
+
+/* Scroll-reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.68s var(--ease), transform 0.68s var(--ease);
+  transition-delay: var(--delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .perspective-grid { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }
 
 .hero-inner {
