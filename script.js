@@ -400,4 +400,22 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'Intersect
     { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
   );
   revealTargets.forEach((el) => io.observe(el));
+
+  // 8. Top glowing scroll-progress bar + background parallax drift
+  const prog = document.createElement('div');
+  prog.className = 'scroll-progress';
+  document.body.appendChild(prog);
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => {
+      const y = window.scrollY || 0;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      prog.style.transform = `scaleX(${Math.min(1, y / max)})`;
+      document.documentElement.style.setProperty('--scroll-y', `${Math.min(y, 900)}px`);
+      ticking = false;
+    });
+  }, { passive: true });
 }
