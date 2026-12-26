@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Flick-A-Verse</title>
+  <meta name="description" content="Privacy Policy for Flick-A-Verse Android app and web app." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/jpeg" href="assets/flick_logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="page-container nav-bar">
+    <a class="brand" href="index.html" aria-label="Flick-A-Verse home">
+      <img src="assets/flick_logo.jpg" alt="Flick-A-Verse" class="brand-logo" />
+      <span>Flick-A-Verse</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html">&larr; Back to Home</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </header>
+
+  <main class="page-container legal-wrap">
+    <article class="card legal-card">
+      <div class="legal-tabs">
+        <a class="pill-btn pill-white" href="privacy.html" style="height:34px;padding:0 16px;font-size:12.5px;">Privacy Policy</a>
+        <a class="pill-btn pill-outline" href="terms.html" style="height:34px;padding:0 16px;font-size:12.5px;">Terms &amp; Conditions</a>
+      </div>
+
+      <h1>Privacy Policy</h1>
+      <p class="legal-updated">Last updated: December 26, 2026</p>
+
+      <section class="legal-section">
+        <h2>1. Overview</h2>
+        <p>Flick-A-Verse is a free, ad-free personal watchlist tracker for Android and web, built and maintained by Flick. This policy explains what information is collected, how it is stored, and how you stay in control of your data.</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>2. Information We Collect</h2>
+        <ul>
+          <li><strong>Account Information:</strong> Your email address and basic profile details when you sign in via Google Sign-In or Email/Password using Firebase Authentication.</li>
+          <li><strong>Watchlist Data:</strong> Series titles, reality shows, watched seasons (e.g., S13, S19, S20), watch status, release years, personal notes, and optional custom poster images or URLs you choose to add.</li>
+          <li><strong>Profile Data:</strong> Optional display name, bio, profile picture, and your auto-generated 6-digit Friend ID.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section">
+        <h2>3. How Your Data Is Used</h2>
+        <ul>
+          <li>To authenticate your account and sync your watchlist across devices via <strong>Firebase Cloud Firestore</strong>.</li>
+          <li>To cache your library locally on your device so the app opens instantly without unnecessary loading spinners.</li>
+          <li>To allow read-only watchlist viewing when someone searches your <strong>6-digit Friend ID</strong>.</li>
+          <li>We <strong>do not</strong> sell your data, run advertising SDKs, or use third-party behavioral tracking.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section">
+        <h2>4. Third-Party Services</h2>
+        <p>Flick-A-Verse relies on the following trusted services to operate:</p>
+        <ul>
+          <li><strong>Google Firebase (Auth &amp; Firestore):</strong> Handles secure sign-in, password reset emails, and cloud database storage.</li>
+          <li><strong>TVMaze API:</strong> Used strictly to search and fetch public TV show metadata (titles, seasons, ratings, cast, synopses, and artwork) when you look up a show.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section">
+        <h2>5. Sharing &amp; Visibility</h2>
+        <p>Your watchlist is editable only by you (and authorized administrators for moderation). Other users can only browse your profile and tracked shows in <strong>read-only mode</strong> if they have your 6-digit Friend ID.</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>6. Data Retention &amp; Deletion</h2>
+        <p>You can edit or delete any series or reality show in your library at any time. Accounts scheduled for deletion enter a <strong>30-day restore window</strong> before permanent removal from Firestore. To request full account or data deletion, contact us via the repository below.</p>
+      </section>
+
+      <section class="legal-section">
+        <h2>7. Contact</h2>
+        <p>If you have questions about this Privacy Policy or your data, reach out via <a href="https://github.com/Flick-Works/Flick-A-Verse-Mobile" target="_blank" rel="noopener noreferrer">GitHub (Flick-Works)</a>.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="page-container footer">
+    <div class="footer-left">
+      <img src="assets/flick_logo.jpg" alt="" class="brand-logo sm" />
+      <span>Flick-A-Verse</span>
+      <span class="footer-sep">&middot;</span>
+      <span class="footer-muted">Made by Flick</span>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://github.com/Flick-Works/Flick-A-Verse-Mobile" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
