@@ -25,7 +25,6 @@ Then open `http://127.0.0.1:8787`.
 
 ## Links
 - **Mobile App Repo:** [Flick-Works/Flick-A-Verse-Mobile](https://github.com/Flick-Works/Flick-A-Verse-Mobile)
-- **Web App Repo:** [Flick-Works/Flick-a-Verse](https://github.com/Flick-Works/Flick-a-Verse)
 - **Instagram:** [@Vansh._.patel31](https://instagram.com/Vansh._.patel31)
 - **X (Twitter):** [@FlickForReal69](https://x.com/FlickForReal69)
 
