@@ -313,8 +313,8 @@ img { display: block; }
   padding: 36px 32px 32px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 26px;
+  justify-content: flex-start;
+  gap: 24px;
 }
 
 .fc-tag {
@@ -413,7 +413,7 @@ img { display: block; }
 .lookup-input::placeholder { color: rgba(255, 255, 255, 0.35); }
 .lookup-input:focus { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4); }
 
-.lookup-list { display: flex; flex-direction: column; gap: 6px; }
+.lookup-list { display: flex; flex-direction: column; gap: 6px; min-height: 222px; }
 .lk-row {
   display: flex;
   align-items: center;
