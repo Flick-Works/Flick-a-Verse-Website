@@ -69,6 +69,122 @@ img { display: block; }
 .brand-logo { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; }
 .brand-logo.sm { width: 22px; height: 22px; border-radius: 5px; }
 
+.topbar-actions { display: flex; align-items: center; gap: 10px; }
+.menu-btn {
+  display: none;
+  width: 34px; height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.menu-btn span { width: 14px; height: 1.5px; background: #fff; border-radius: 2px; }
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  padding: 6px 20px 14px;
+  border-top: 1px solid var(--border);
+  background: rgba(5, 5, 6, 0.96);
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a { padding: 10px 4px; font-size: 13.5px; color: var(--text-2); border-bottom: 1px solid var(--border); }
+.mobile-nav a:last-child { border-bottom: none; }
+
+.hsb-pct { font-size: 11.5px; color: var(--text-2); }
+
+.poster-card-scrim {
+  position: absolute;
+  inset: auto 0 3.5px 0;
+  padding: 28px 10px 9px;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.88) 100%);
+  text-align: left;
+  pointer-events: none;
+}
+.poster-card-scrim strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.poster-card-scrim span {
+  display: block;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.bento-tile::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 15%; right: 15%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+.bento-tile:hover::before { opacity: 1; }
+
+.pc-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pc-mini-btn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-2);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.14s ease, background 0.14s ease;
+}
+.pc-mini-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+
+.quick-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.q-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.q-chip:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--border-strong); color: #fff; }
+
+.wall-poster {
+  position: relative;
+  width: 152px;
+  aspect-ratio: 2 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease), border-color 0.2s ease;
+}
+.wall-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 24px 10px 8px;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.88));
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.22s ease, transform 0.22s var(--ease);
+}
+.wall-poster:hover .wall-caption { opacity: 1; transform: translateY(0); }
+
 .nav { display: flex; align-items: center; gap: 26px; }
 .nav a { font-size: 13.5px; font-weight: 500; color: var(--text-2); transition: color 0.15s ease; }
 .nav a:hover { color: #fff; }
@@ -564,13 +680,15 @@ img { display: block; }
 
 .wall-track:hover { animation-play-state: paused; }
 
-.wall-poster {
+  .wall-poster {
+  position: relative;
   width: 152px;
   aspect-ratio: 2 / 3;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border);
   flex-shrink: 0;
+  cursor: pointer;
   transition: transform 0.3s var(--ease), border-color 0.2s ease;
 }
 
@@ -675,6 +793,7 @@ img { display: block; }
 @media (max-width: 640px) {
   .container { width: min(100% - 28px, 1180px); }
   .nav { display: none; }
+  .menu-btn { display: inline-flex; }
   .hero { padding: 52px 0 44px; }
   .hero-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-shelf .poster-card:nth-child(n+3) { display: none; }

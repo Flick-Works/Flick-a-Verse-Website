@@ -26,14 +26,27 @@
         <a href="#install">Install</a>
         <a href="privacy.html">Privacy</a>
       </nav>
-      <a
-        class="btn btn-white btn-sm js-apk-link"
-        href="https://github.com/Flick-Works/Flick-A-Verse-Mobile/releases/latest"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Download APK
-      </a>
+      <div class="topbar-actions">
+        <a
+          class="btn btn-white btn-sm js-apk-link"
+          href="https://github.com/Flick-Works/Flick-A-Verse-Mobile/releases/latest"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Download APK
+        </a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#showcase">Showcase</a>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
     </div>
   </header>
 
@@ -107,6 +120,7 @@
               </div>
             </div>
             <div class="hsb-right">
+              <span class="hsb-pct mono" id="hsbPct">15%</span>
               <div class="hsb-prog"><i id="hsbFill" style="width:15%"></i></div>
               <span class="hsb-pill" id="hsbStatus">Watching</span>
             </div>
@@ -144,7 +158,11 @@
                       <span id="bbText">3 of 20 watched &middot; 15%</span>
                     </div>
                   </div>
-                  <span class="pc-badge" id="bbBadge">Watching</span>
+                  <div class="pc-actions">
+                    <button type="button" class="pc-mini-btn" id="bbSelectAll">All</button>
+                    <button type="button" class="pc-mini-btn" id="bbClear">Reset</button>
+                    <span class="pc-badge" id="bbBadge">Watching</span>
+                  </div>
                 </div>
                 <div class="pc-track"><i id="bbBar" style="width:15%"></i></div>
                 <div class="pc-grid" id="bbGrid" role="group" aria-label="Toggle Bigg Boss seasons"></div>
@@ -170,6 +188,12 @@
                   placeholder="Try Dark, Breaking Bad, Roadies..."
                   autocomplete="off"
                 />
+                <div class="quick-chips" aria-label="Quick search examples">
+                  <button type="button" class="q-chip" data-q="Dark">Dark</button>
+                  <button type="button" class="q-chip" data-q="Breaking Bad">Breaking Bad</button>
+                  <button type="button" class="q-chip" data-q="Roadies">Roadies</button>
+                  <button type="button" class="q-chip" data-q="Severance">Severance</button>
+                </div>
                 <div class="search-results" id="tvmazeResults"></div>
               </div>
             </div>

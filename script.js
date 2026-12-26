@@ -108,14 +108,32 @@ const SHOWS = [
   },
 ];
 
+// Mobile navigation menu
+const menuBtn = document.getElementById('menuBtn');
+const mobileNav = document.getElementById('mobileNav');
+if (menuBtn && mobileNav) {
+  menuBtn.addEventListener('click', () => {
+    const open = mobileNav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  mobileNav.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
 // 1. Hero Real Poster Shelf + Ambient Backdrop Switcher
 const HERO_PICKS = SHOWS.slice(0, 5);
 let activeHero = 0;
+let heroAutoPaused = false;
 const heroShelf = document.getElementById('heroShelf');
 const heroAmbient = document.getElementById('heroAmbient');
 const hsbThumb = document.getElementById('hsbThumb');
 const hsbTitle = document.getElementById('hsbTitle');
 const hsbMeta = document.getElementById('hsbMeta');
+const hsbPct = document.getElementById('hsbPct');
 const hsbFill = document.getElementById('hsbFill');
 const hsbStatus = document.getElementById('hsbStatus');
 
@@ -132,9 +150,14 @@ function renderHeroShelf() {
     btn.innerHTML = `
       <img src="${s.poster}" alt="${s.title}" referrerpolicy="no-referrer" />
       <span class="pc-tag${s.cat === 'reality' ? ' reality' : ''}">${s.badge}</span>
+      <div class="poster-card-scrim">
+        <strong>${s.title}</strong>
+        <span>${s.pct}% · ${s.status}</span>
+      </div>
       <div class="pc-prog${isDone ? ' done' : ''}"><i style="width:${s.pct}%"></i></div>
     `;
     btn.addEventListener('click', () => {
+      heroAutoPaused = true;
       activeHero = idx;
       renderHeroShelf();
     });
@@ -149,6 +172,7 @@ function renderHeroShelf() {
   }
   if (hsbTitle) hsbTitle.textContent = cur.title;
   if (hsbMeta) hsbMeta.textContent = cur.detailMeta;
+  if (hsbPct) hsbPct.textContent = `${cur.pct}%`;
   if (hsbFill) {
     hsbFill.style.width = `${cur.pct}%`;
     hsbFill.parentElement.classList.toggle('done', cur.status === 'Completed');
@@ -159,6 +183,19 @@ function renderHeroShelf() {
   }
 }
 renderHeroShelf();
+
+if (heroShelf) {
+  heroShelf.addEventListener('mouseenter', () => { heroAutoPaused = true; });
+  heroShelf.addEventListener('mouseleave', () => { heroAutoPaused = false; });
+}
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  window.setInterval(() => {
+    if (!heroAutoPaused && HERO_PICKS.length > 1) {
+      activeHero = (activeHero + 1) % HERO_PICKS.length;
+      renderHeroShelf();
+    }
+  }, 5000);
+}
 
 // 2. Bento Cursor-Tracking Spotlight Border Effect (21st.dev Dot inspired)
 document.querySelectorAll('.bento-tile').forEach((tile) => {
@@ -205,6 +242,21 @@ function renderBiggBoss() {
   }
 }
 renderBiggBoss();
+
+const bbSelectAll = document.getElementById('bbSelectAll');
+const bbClear = document.getElementById('bbClear');
+if (bbSelectAll) {
+  bbSelectAll.addEventListener('click', () => {
+    for (let i = 1; i <= TOTAL; i++) watched.add(i);
+    renderBiggBoss();
+  });
+}
+if (bbClear) {
+  bbClear.addEventListener('click', () => {
+    watched.clear();
+    renderBiggBoss();
+  });
+}
 
 // 4. Interactive TVMaze Search inside Bento (live API with instant fallback)
 const tvInput = document.getElementById('tvmazeInput');
@@ -273,6 +325,15 @@ if (tvInput) {
   });
 }
 
+// Quick-search chips for 1-click live TVMaze demo
+document.querySelectorAll('[data-q]').forEach((chip) => {
+  chip.addEventListener('click', () => {
+    if (!tvInput) return;
+    tvInput.value = chip.getAttribute('data-q') || '';
+    tvInput.dispatchEvent(new Event('input'));
+  });
+});
+
 // 5. Real Poster Wall Strip (duplicated for seamless loop)
 const wallTrack = document.getElementById('wallTrack');
 if (wallTrack) {
@@ -280,11 +341,25 @@ if (wallTrack) {
   wallTrack.innerHTML = items
     .map(
       (s) => `
-      <div class="wall-poster" title="${s.title}">
+      <div class="wall-poster" data-wall-title="${s.title}" title="${s.title}">
         <img src="${s.poster}" alt="${s.title}" loading="lazy" referrerpolicy="no-referrer" />
+        <div class="wall-caption">${s.title}</div>
       </div>`
     )
     .join('');
+
+  wallTrack.querySelectorAll('.wall-poster').forEach((el) => {
+    el.addEventListener('click', () => {
+      const t = el.getAttribute('data-wall-title');
+      const idx = HERO_PICKS.findIndex((p) => p.title === t);
+      if (idx >= 0) {
+        activeHero = idx;
+        heroAutoPaused = true;
+        renderHeroShelf();
+        document.getElementById('showcase')?.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
 }
 
 // 6. Copy Friend ID
