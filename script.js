@@ -399,21 +399,53 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'Intersect
   );
   revealTargets.forEach((el) => io.observe(el));
 
-  // 8. Top glowing scroll-progress bar + background parallax drift
+  // 8. Continuous scroll-linked (scrubbed) animations
   const prog = document.createElement('div');
   prog.className = 'scroll-progress';
   document.body.appendChild(prog);
 
+  const heroTitleEl = document.querySelector('.hero-title');
+  const heroShelfWrap = document.querySelector('.hero-shelf-wrap');
+  const wallSection = document.querySelector('.wall-section');
+  const wallTrackEl = document.getElementById('wallTrack');
+
   let ticking = false;
+  function updateScrollAnimations() {
+    const y = window.scrollY || 0;
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    prog.style.transform = `scaleX(${Math.min(1, y / max)})`;
+    document.documentElement.style.setProperty('--scroll-y', `${Math.min(y, 900)}px`);
+
+    // Hero title glides up and softens as you scroll
+    if (heroTitleEl) {
+      const p = Math.min(1, y / 520);
+      heroTitleEl.style.transform = `translate3d(0, ${y * 0.16}px, 0)`;
+      heroTitleEl.style.opacity = `${Math.max(0.25, 1 - p * 0.72)}`;
+    }
+
+    // Hero poster shelf subtly lifts with 3D perspective on scroll
+    if (heroShelfWrap) {
+      const p = Math.min(1, y / 600);
+      heroShelfWrap.style.transform = `perspective(1200px) rotateX(${(p * 6).toFixed(2)}deg) translate3d(0, ${(-y * 0.06).toFixed(1)}px, 0) scale(${(1 - p * 0.04).toFixed(3)})`;
+    }
+
+    // Poster wall horizontally scrubs as you scroll past it
+    if (wallSection && wallTrackEl) {
+      const rect = wallSection.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      if (rect.bottom > 0 && rect.top < vh) {
+        const progress = (vh - rect.top) / (vh + rect.height);
+        wallTrackEl.style.transform = `translate3d(${((progress - 0.5) * -140).toFixed(1)}px, 0, 0)`;
+      }
+    }
+
+    ticking = false;
+  }
+
   window.addEventListener('scroll', () => {
     if (ticking) return;
     ticking = true;
-    window.requestAnimationFrame(() => {
-      const y = window.scrollY || 0;
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      prog.style.transform = `scaleX(${Math.min(1, y / max)})`;
-      document.documentElement.style.setProperty('--scroll-y', `${Math.min(y, 900)}px`);
-      ticking = false;
-    });
+    window.requestAnimationFrame(updateScrollAnimations);
   }, { passive: true });
+  updateScrollAnimations();
 }
