@@ -1,16 +1,33 @@
-# Flick-A-Verse — Landing Website
+# Flick-A-Verse — Website
 
-Public showcase & Android APK download site for **Flick-A-Verse**, built with zero dependencies (pure HTML, CSS, and JS) in the same matte-dark editorial aesthetic as the Android app (`#0D0D0F` + `#E50914`).
+The official marketing & private beta landing page for **Flick-A-Verse**, an ad-free Android TV series and reality show tracker.
 
-## Updating the APK Download Link
-Open [`script.js`](script.js) and update `APK_DOWNLOAD_URL` at line 2 to your direct APK release link (e.g. a GitHub Release `.apk` asset URL):
+> **Status:** Currently in **private beta testing** and not publicly released yet. For early access, message on [Instagram](https://instagram.com/Vansh._.patel31) or [GitHub](https://github.com/Flick-Works/Flick-A-Verse-Mobile).
 
-```js
-const APK_DOWNLOAD_URL = 'https://github.com/Flick-Works/Flick-A-Verse-Mobile/releases/latest';
+## Highlights
+- **Private Beta Access** — Clear beta status with direct Instagram & GitHub contact links.
+- **Interactive Reality Shows Picker** — Try non-sequential season tracking right inside the landing page.
+- **Live TVMaze Search Preview** — Type any show name or tap quick chips to pull official artwork and ratings.
+- **Custom Cinematic Artwork** — Widescreen dark obsidian wallpaper (`assets/hero_bg.jpg`) with dual-tone crimson & cyan volumetric lighting.
+- **Continuous Scroll Animations** — 3D hero poster shelf tilt, hero parallax, scrubbed poster wall strip, top glowing progress bar, and dedicated mobile alternating slide-ins.
+- **Legal Pages** — Standalone [Privacy Policy](privacy.html) and [Terms & Conditions](terms.html).
+
+## Tech Stack
+- Pure **HTML5 / CSS3 / Vanilla JavaScript** (zero build step, fast static hosting)
+- Fonts: **Space Grotesk**, **DM Sans**, **JetBrains Mono**
+- Hosted via **GitHub Pages**
+
+## Local Preview
+```bash
+python -m http.server 8787
 ```
+Then open `http://127.0.0.1:8787`.
 
-Every Download APK button on the page updates automatically.
+## Links
+- **Mobile App Repo:** [Flick-Works/Flick-A-Verse-Mobile](https://github.com/Flick-Works/Flick-A-Verse-Mobile)
+- **Web App Repo:** [Flick-Works/Flick-a-Verse](https://github.com/Flick-Works/Flick-a-Verse)
+- **Instagram:** [@Vansh._.patel31](https://instagram.com/Vansh._.patel31)
+- **X (Twitter):** [@FlickForReal69](https://x.com/FlickForReal69)
 
-## Hosting (Free, 1-Minute Setup)
-- **GitHub Pages:** Push this folder to a new repo (e.g. `Flick-A-Verse-Site`) → Settings → Pages → Deploy from `main` branch (`/root`).
-- **Netlify / Vercel:** Drag-and-drop this folder or connect the repo — no build command needed.
+## License
+Released under the [MIT License](LICENSE).
