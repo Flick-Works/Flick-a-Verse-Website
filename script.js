@@ -1,5 +1,5 @@
 // Single place to update the Android APK download URL whenever you publish a new release.
-const APK_DOWNLOAD_URL = 'https://github.com/Flick-Works/Flick-A-Verse-Mobile/releases/latest';
+const APK_DOWNLOAD_URL = 'https://github.com/Vansh-Patel31/Flick-A-Verse-Mobile/releases/latest';
 
 document.querySelectorAll('.js-apk-link').forEach((el) => {
   el.setAttribute('href', APK_DOWNLOAD_URL);

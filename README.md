@@ -2,7 +2,7 @@
 
 The official marketing & private beta landing page for **Flick-A-Verse**, an ad-free Android TV series and reality show tracker.
 
-> **Status:** Currently in **private beta testing** and not publicly released yet. For early access, message on [Instagram](https://instagram.com/Vansh._.patel31) or [GitHub](https://github.com/Flick-Works/Flick-A-Verse-Mobile).
+> **Status:** Currently in **private beta testing** and not publicly released yet. For early access, message on [Instagram](https://instagram.com/Vansh._.patel31) or [GitHub](https://github.com/Vansh-Patel31/Flick-A-Verse-Mobile).
 
 ## Highlights
 - **Private Beta Access** — Clear beta status with direct Instagram & GitHub contact links.
@@ -24,7 +24,7 @@ python -m http.server 8787
 Then open `http://127.0.0.1:8787`.
 
 ## Links
-- **Mobile App Repo:** [Flick-Works/Flick-A-Verse-Mobile](https://github.com/Flick-Works/Flick-A-Verse-Mobile)
+- **Mobile App Repo:** [Vansh-Patel31/Flick-A-Verse-Mobile](https://github.com/Vansh-Patel31/Flick-A-Verse-Mobile)
 - **Instagram:** [@Vansh._.patel31](https://instagram.com/Vansh._.patel31)
 - **X (Twitter):** [@FlickForReal69](https://x.com/FlickForReal69)
 
